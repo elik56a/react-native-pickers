@@ -42,6 +42,9 @@ export const useRating = (props: RatingProps, theme: PickerTheme): RatingState =
   // Whether the gesture ever showed a value other than the one it started on: a drag, not a tap.
   const moved = useRef(false);
   const width = useRef(0);
+  // After a tap clears the rating, the pointer still sits on that star: its preview waits until the pointer picks
+  // another value, or the cleared row would look unchanged.
+  const clearedAt = useRef<number | null>(null);
 
   const set = (next: number) => {
     if (next !== value) commit(next);
@@ -68,12 +71,21 @@ export const useRating = (props: RatingProps, theme: PickerTheme): RatingState =
       live.current = null;
       grabbed.current = false;
       setDrag(null);
-      if (next !== null) set(releasedRating(next, value, allowClear, moved.current));
+      if (next === null) return;
+      const released = releasedRating(next, value, allowClear, moved.current);
+      if (released === 0 && next !== 0) {
+        clearedAt.current = next;
+        setHover(null);
+      }
+      set(released);
     },
   });
   const hoverAt = (offsetX: number) => {
     const x = xAt(toFraction(offsetX, width.current));
-    setHover(isOnStars(x, geometry) ? ratingAt(x, geometry) : null);
+    const next = isOnStars(x, geometry) ? ratingAt(x, geometry) : null;
+    if (next === clearedAt.current) return;
+    clearedAt.current = null;
+    setHover(next);
   };
 
   const valueText = formatValue(value, max);
@@ -107,7 +119,10 @@ export const useRating = (props: RatingProps, theme: PickerTheme): RatingState =
     hoverHandlers: interactive
       ? {
           onPointerMove: (e: PointerEvent) => hoverAt(e.nativeEvent.offsetX),
-          onPointerLeave: () => setHover(null),
+          onPointerLeave: () => {
+            clearedAt.current = null;
+            setHover(null);
+          },
         }
       : undefined,
     onLayout: (e: LayoutChangeEvent) => {
