@@ -61,6 +61,5 @@ jobs:
     needs: publish
     permissions:
       contents: read
-      pages: write
-      id-token: write
     uses: ./.github/workflows/docs.yml
+    secrets: inherit

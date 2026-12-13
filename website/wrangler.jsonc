@@ -1,0 +1,15 @@
+// The docs site on Cloudflare: static files only, no Worker code. `docs.yml` builds into ./build and deploys this.
+{
+  "name": "react-native-pickers-docs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page",
+    // Docusaurus builds with trailingSlash: false, so /docs/x/ redirects to /docs/x.
+    "html_handling": "drop-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "react-native-pickers.dev", "custom_domain": true },
+    { "pattern": "www.react-native-pickers.dev", "custom_domain": true }
+  ]
+}
