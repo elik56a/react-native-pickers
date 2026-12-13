@@ -8,7 +8,7 @@ import { adjustableProps } from '../../core/utils/adjustable.utils';
 import { toFraction } from '../../core/utils/track.utils';
 import { DEFAULT_RATING_LABEL, DEFAULT_RATING_MAX, DEFAULT_RATING_SIZE, DEFAULT_RATING_STEP } from '../rating.constants';
 import type { RatingProps, RatingState } from '../rating.types';
-import { formatRating, getFills, isOnStars, ratingAt, stepRating } from '../rating.utils';
+import { formatRating, getFills, isOnStars, ratingAt, releasedRating, stepRating } from '../rating.utils';
 
 /**
  * The rating and what the row shows: a drag previews its value and commits on release, and on the web the pointer
@@ -21,6 +21,7 @@ export const useRating = (props: RatingProps, theme: PickerTheme): RatingState =
     size = DEFAULT_RATING_SIZE,
     readOnly = false,
     disabled = false,
+    allowClear = false,
     formatValue = formatRating,
     accessibilityLabel = DEFAULT_RATING_LABEL,
   } = props;
@@ -38,6 +39,8 @@ export const useRating = (props: RatingProps, theme: PickerTheme): RatingState =
   // The pan reads these between renders, so a fast drag never commits a stale value.
   const live = useRef<number | null>(null);
   const grabbed = useRef(false);
+  // Whether the gesture ever showed a value other than the one it started on: a drag, not a tap.
+  const moved = useRef(false);
   const width = useRef(0);
 
   const set = (next: number) => {
@@ -47,13 +50,16 @@ export const useRating = (props: RatingProps, theme: PickerTheme): RatingState =
   const xAt = (fraction: number) => (I18nManager.isRTL ? 1 - fraction : fraction) * width.current;
   const moveTo = (fraction: number) => {
     if (!grabbed.current) return;
-    live.current = ratingAt(xAt(fraction), geometry);
-    setDrag(live.current);
+    const next = ratingAt(xAt(fraction), geometry);
+    if (live.current !== null && next !== live.current) moved.current = true;
+    live.current = next;
+    setDrag(next);
   };
   const pan = useTrackPan({
     // A row wider than its stars ignores touches in the empty space after them; a drag that starts on a star can still run past it.
     onStart: (fraction) => {
       grabbed.current = isOnStars(xAt(fraction), geometry);
+      moved.current = false;
       moveTo(fraction);
     },
     onMove: moveTo,
@@ -62,7 +68,7 @@ export const useRating = (props: RatingProps, theme: PickerTheme): RatingState =
       live.current = null;
       grabbed.current = false;
       setDrag(null);
-      if (next !== null) set(next);
+      if (next !== null) set(releasedRating(next, value, allowClear, moved.current));
     },
   });
   const hoverAt = (offsetX: number) => {

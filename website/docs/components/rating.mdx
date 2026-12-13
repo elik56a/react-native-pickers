@@ -50,6 +50,20 @@ export default function Example() {
 }
 ```
 
+## Clearing a rating
+
+`allowClear` lets a tap on the current rating clear it to 0, for a question people may skip. A drag that ends back on the same star keeps it.
+
+```tsx live noplatforms
+import { useState } from 'react';
+import { Rating } from '@elik56a/react-native-pickers';
+
+export default function Example() {
+  const [stars, setStars] = useState(4);
+  return <Rating allowClear value={stars} onChange={setStars} style={{ alignSelf: 'center' }} />;
+}
+```
+
 ## Showing a score
 
 `readOnly` shows any value, filling part of a star for a fraction, and takes no touches. Screen readers hear *Rating, 4.3 of 5*.
@@ -103,6 +117,7 @@ The row is one adjustable control, as a slider is: swipe up or down with VoiceOv
 | `onChange` | `(value: number) => void` | — | On a tap, when a drag ends on a new value, or on a key or screen-reader step. |
 | `max` | `number` | `5` | How many stars. |
 | `step` | `number` | `1` | The value moves in steps this big: `0.5` for half stars. |
+| `allowClear` | `boolean` | `false` | A tap on the current rating clears it to 0. |
 | `readOnly` | `boolean` | `false` | Shows the value, any fraction, and takes no touches or keys. |
 | `disabled` | `boolean` | `false` | Dims the stars and ignores touches and keys. |
 | `size` | `number` | `32` | Each star's width and height. |

@@ -22,6 +22,13 @@ export const stepRating = (value: number, direction: 1 | -1, step: number, max: 
   return clamp(roundTo(next, stepDecimals(step)), 0, max);
 };
 
+/**
+ * The rating a released gesture leaves: what it picked, or 0 when `allowClear` is on and a tap that never moved off
+ * the current rating picked it again.
+ */
+export const releasedRating = (picked: number, current: number, allowClear: boolean, moved: boolean) =>
+  allowClear && !moved && picked === current ? 0 : picked;
+
 /** How much of each star `value` fills: 3.5 of 5 → 1, 1, 1, 0.5, 0. */
 export const getFills = (value: number, max: number) => Array.from({ length: max }, (_, i) => clamp01(value - i));
 

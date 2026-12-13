@@ -1,4 +1,4 @@
-import { formatRating, getFills, isOnStars, ratingAt, stepRating } from './rating.utils';
+import { formatRating, getFills, isOnStars, ratingAt, releasedRating, stepRating } from './rating.utils';
 
 const stars = {
   size: 30,
@@ -59,5 +59,17 @@ describe('formatRating', () => {
   it('reads the value out of max', () => {
     expect(formatRating(4, 5)).toBe('4 of 5');
     expect(formatRating(4.333, 5)).toBe('4.33 of 5');
+  });
+});
+
+describe('releasedRating', () => {
+  it('clears on a tap on the current rating, only with allowClear', () => {
+    expect(releasedRating(3, 3, true, false)).toBe(0);
+    expect(releasedRating(3, 3, false, false)).toBe(3);
+  });
+
+  it('keeps what a drag or a tap on another star picked', () => {
+    expect(releasedRating(3, 3, true, true)).toBe(3);
+    expect(releasedRating(4, 3, true, false)).toBe(4);
   });
 });
