@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/elik56a/react-native-pickers/compare/v1.1.0...v1.1.1) (2026-12-13)
+
+
+### 🐛 Bug Fixes
+
+* **rating:** a cleared rating looks cleared, and stars are never text-selected ([#141](https://github.com/elik56a/react-native-pickers/issues/141)) ([8fe0c4b](https://github.com/elik56a/react-native-pickers/commit/8fe0c4b5c89392471147660dfd8102d41730930c))
+
 ## [1.1.0](https://github.com/elik56a/react-native-pickers/compare/v1.0.0...v1.1.0) (2026-12-13)
 
 
