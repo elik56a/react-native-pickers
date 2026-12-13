@@ -61,6 +61,18 @@ describe('Rating', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it('shows the row empty after a tap clears it, though the pointer is still on the star', async () => {
+    const pan = await renderRating(<Rating defaultValue={3} allowClear testID="rating" />);
+    const row = screen.getByTestId('rating');
+    await fireEvent(row, 'pointerMove', { nativeEvent: { offsetX: 80 } });
+    await act(() => pan.onPanResponderGrant?.(touchAt(80), moved(0)));
+    await act(() => pan.onPanResponderRelease?.(touchAt(80), moved(0)));
+    await fireEvent(row, 'pointerMove', { nativeEvent: { offsetX: 82 } });
+    expect(fillOf(0)).toBe(0);
+    await fireEvent(row, 'pointerMove', { nativeEvent: { offsetX: 120 } });
+    expect(fillOf(3)).toBe(32);
+  });
+
   it('ignores a tap in the empty row after the stars', async () => {
     const onChange = jest.fn();
     const pan = await renderRating(<Rating onChange={onChange} testID="rating" />, 300);

@@ -8,7 +8,10 @@ import type { RatingIconProps } from '../rating.types';
 export const RatingIcon = ({ info, renderIcon, slots }: RatingIconProps) => {
   if (renderIcon) return renderIcon(info);
   return (
-    <Text style={[styles.glyph, { width: info.size, fontSize: info.size, lineHeight: info.size, color: info.color }, slots?.icon]}>
+    <Text
+      selectable={false}
+      style={[styles.glyph, { width: info.size, fontSize: info.size, lineHeight: info.size, color: info.color }, slots?.icon]}
+    >
       {STAR_GLYPH}
     </Text>
   );
