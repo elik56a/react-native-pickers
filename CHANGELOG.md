@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/elik56a/react-native-pickers/compare/v1.0.0...v1.1.0) (2026-12-13)
+
+
+### ✨ Features
+
+* **rating:** allowClear, a tap on the current rating clears it ([#137](https://github.com/elik56a/react-native-pickers/issues/137)) ([bd97c58](https://github.com/elik56a/react-native-pickers/commit/bd97c582c9fdb28374d1f36f06905e9c1fb8b6c8))
+
+
+### 🐛 Bug Fixes
+
+* type and label gaps found in the docs audit ([#138](https://github.com/elik56a/react-native-pickers/issues/138)) ([0ce04df](https://github.com/elik56a/react-native-pickers/commit/0ce04df0b44557eea1641dd4da4067a5e184b0ae))
+
 ## [1.0.0](https://github.com/elik56a/react-native-pickers/compare/v0.30.1...v1.0.0) (2026-11-09)
 
 
