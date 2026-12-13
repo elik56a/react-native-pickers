@@ -12,3 +12,7 @@ reason = "zod 3, through the example app's Expo CLI: the fix is zod 4, a major E
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 reason = "minimatch 3, through Jest's coverage and the docs dev server: the fix is minimatch 11, whose exports glob 7 and serve-handler can't load, and both only match the repo's own patterns."
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "glob 7, through Jest: the fix is glob 14, whose exports Jest's glob 7 callers can't load, and Jest only globs the repo's own test files."
