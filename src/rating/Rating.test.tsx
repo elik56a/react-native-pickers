@@ -42,6 +42,25 @@ describe('Rating', () => {
     expect(onChange).toHaveBeenCalledWith(3);
   });
 
+  it('clears on a tap on the current rating with allowClear', async () => {
+    const onChange = jest.fn();
+    const pan = await renderRating(<Rating defaultValue={3} allowClear onChange={onChange} testID="rating" />);
+    await act(() => pan.onPanResponderGrant?.(touchAt(80), moved(0)));
+    await act(() => pan.onPanResponderRelease?.(touchAt(80), moved(0)));
+    expect(onChange).toHaveBeenCalledWith(0);
+  });
+
+  it('keeps the rating when a drag ends back on it, even with allowClear', async () => {
+    const onChange = jest.fn();
+    const pan = await renderRating(<Rating defaultValue={3} allowClear onChange={onChange} testID="rating" />);
+    const start = touchAt(80);
+    await act(() => pan.onPanResponderGrant?.(start, moved(0)));
+    await act(() => pan.onPanResponderMove?.(start, moved(40)));
+    await act(() => pan.onPanResponderMove?.(start, moved(0)));
+    await act(() => pan.onPanResponderRelease?.(start, moved(0)));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('ignores a tap in the empty row after the stars', async () => {
     const onChange = jest.fn();
     const pan = await renderRating(<Rating onChange={onChange} testID="rating" />, 300);

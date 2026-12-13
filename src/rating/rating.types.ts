@@ -23,6 +23,8 @@ export interface RatingProps extends ThemableProps {
   max?: number;
   /** The value moves in steps this big: 0.5 for half stars. Default: 1 */
   step?: number;
+  /** A tap on the current rating clears it to 0, for an answer that's optional. Default: false */
+  allowClear?: boolean;
   /** Shows the value, any fraction such as 4.3, and takes no touches or keys. Default: false */
   readOnly?: boolean;
   disabled?: boolean;
