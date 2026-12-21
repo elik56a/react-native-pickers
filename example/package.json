@@ -5,7 +5,7 @@
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
     "@gorhom/bottom-sheet": "^5.2.14",
-    "@quidone/react-native-wheel-picker": "^1.7.3",
+    "@quidone/react-native-wheel-picker": "^1.7.4",
     "@react-native-picker/picker": "2.13.4",
     "expo": "~58.1.2",
     "expo-status-bar": "~58.0.6",
@@ -16,11 +16,11 @@
     "react-native-gesture-handler": "~3.5.1",
     "react-native-reanimated": "4.8.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-web": "^0.21.4",
-    "react-native-worklets": "0.14.1"
+    "react-native-web": "^0.22.0",
+    "react-native-worklets": "0.14.2"
   },
   "devDependencies": {
-    "@types/react": "~19.3.3",
+    "@types/react": "~19.3.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
