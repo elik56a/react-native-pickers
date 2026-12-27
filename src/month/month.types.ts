@@ -11,8 +11,7 @@ import type { MONTH_DISPLAY } from './month.constants';
 export type MonthDisplay = ValueOf<typeof MONTH_DISPLAY>;
 
 export type MonthPickerSlot =
-  | MultiWheelSlot
-  | Extract<CalendarSlot, 'header' | 'headerTitle' | 'arrow' | 'arrowText' | 'gridCell' | 'gridCellText'>;
+  MultiWheelSlot | Extract<CalendarSlot, 'header' | 'headerTitle' | 'arrow' | 'arrowText' | 'gridCell' | 'gridCellText'>;
 
 export interface MonthPickerProps extends ThemableProps {
   /** Selected month: a `Date` on its first day. */

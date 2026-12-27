@@ -46,16 +46,7 @@ export type AmountVariant = ValueOf<typeof AMOUNT_VARIANT>;
 export type SymbolPosition = ValueOf<typeof SYMBOL_POSITION>;
 
 export type AmountFieldSlot =
-  | 'label'
-  | 'field'
-  | 'input'
-  | 'symbol'
-  | 'amount'
-  | 'caret'
-  | 'currencyButton'
-  | 'currencyCode'
-  | 'chevron'
-  | 'helperText';
+  'label' | 'field' | 'input' | 'symbol' | 'amount' | 'caret' | 'currencyButton' | 'currencyCode' | 'chevron' | 'helperText';
 
 export interface AmountFieldProps extends ThemableProps, FieldStatusProps, Omit<CurrencyListOptions, 'locale'> {
   /** The amount, e.g. 1234.5; null when empty */
