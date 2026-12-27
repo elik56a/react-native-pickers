@@ -25,15 +25,7 @@ export type HorizontalListVariant = ValueOf<typeof HORIZONTAL_LIST_VARIANT>;
 export type HorizontalListIconPosition = ValueOf<typeof ICON_POSITION>;
 
 export type HorizontalListSlot =
-  | 'container'
-  | 'content'
-  | 'item'
-  | 'selectedItem'
-  | 'itemLabel'
-  | 'selectedItemLabel'
-  | 'thumb'
-  | 'arrow'
-  | 'arrowText';
+  'container' | 'content' | 'item' | 'selectedItem' | 'itemLabel' | 'selectedItemLabel' | 'thumb' | 'arrow' | 'arrowText';
 
 export type HorizontalListArrowSide = ValueOf<typeof SCROLL_ARROW_SIDE>;
 
