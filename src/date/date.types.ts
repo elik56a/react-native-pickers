@@ -47,8 +47,7 @@ export interface DateWheelPickerProps extends ThemableProps {
 }
 
 export type DatePickerProps =
-  | ({ display?: typeof PICKER_DISPLAY.calendar } & CalendarProps)
-  | ({ display: typeof PICKER_DISPLAY.wheel } & DateWheelPickerProps);
+  ({ display?: typeof PICKER_DISPLAY.calendar } & CalendarProps) | ({ display: typeof PICKER_DISPLAY.wheel } & DateWheelPickerProps);
 
 export type DateSheetMode = CalendarMode;
 
