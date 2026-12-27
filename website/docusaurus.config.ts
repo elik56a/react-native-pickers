@@ -115,7 +115,7 @@ const config: Config = {
         blog: {
           routeBasePath: 'blog',
           blogTitle: 'React Native Pickers blog',
-          blogDescription: 'Releases and news from React Native Pickers.',
+          blogDescription: 'Releases, news and how-to guides from React Native Pickers.',
           showReadingTime: true,
           onInlineAuthors: 'throw',
           onUntruncatedBlogPosts: 'throw',

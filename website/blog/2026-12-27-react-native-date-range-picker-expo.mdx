@@ -1,0 +1,149 @@
+---
+slug: react-native-date-range-picker-expo
+title: "How to build a date range picker in React Native and Expo"
+description: "Build a check-in / check-out date range picker in React Native that runs in Expo Go: minimum nights, booked days, presets such as Last 7 days, and a form field."
+authors: [eliyahu]
+tags: [how-to, dates]
+---
+
+A date range picker looks simple until the rules arrive: a two-night minimum, days that are already booked, a "Last 7 days" shortcut, a field that opens it from a form. Here is how to build one in React Native, one rule at a time, with nothing that needs a native build, so it runs in Expo Go, in a bare app and in the browser.
+
+{/* truncate */}
+
+Every example below is live: tap the days, and edit the code.
+
+## Install
+
+```bash
+npx expo install @elik56a/react-native-pickers
+```
+
+In a bare app, use `npm install` instead. The package is JavaScript only, so there are no pods to install, no config plugin and no rebuild.
+
+## Pick a start and an end
+
+`DatePicker` with `mode="range"` keeps a `{ start, end }` value. The first tap sets the start and leaves `end` as `null`; the second completes the range.
+
+```tsx live
+import { useState } from 'react';
+import { DatePicker } from '@elik56a/react-native-pickers';
+import type { DateRange } from '@elik56a/react-native-pickers';
+
+export default function Example() {
+  const [range, setRange] = useState<DateRange>({ start: null, end: null });
+  return (
+    <DatePicker
+      mode="range"
+      value={range}
+      onChange={setRange}
+      minDate={new Date()}
+    />
+  );
+}
+```
+
+A tap before the start, or after a finished range, starts over from that day, so users never need a "clear" button. The calendar follows the platform: the iOS look on iPhone, Material on Android and a web design in the browser.
+
+## Require a minimum stay and block booked days
+
+`minRangeDays` and `maxRangeDays` count nights. A second tap that is too close is ignored; one that is too far starts a new range. `isDateDisabled` blocks single days, and a range can't be stretched over a blocked day, which is the part that hand-written calendars usually miss.
+
+```tsx live
+import { useState } from 'react';
+import { DatePicker, addDays, toDateKey } from '@elik56a/react-native-pickers';
+import type { DateRange } from '@elik56a/react-native-pickers';
+
+const today = new Date();
+const booked = new Set([6, 7, 15].map((n) => toDateKey(addDays(today, n))));
+
+export default function Example() {
+  const [stay, setStay] = useState<DateRange>({ start: null, end: null });
+  return (
+    <DatePicker
+      mode="range"
+      value={stay}
+      onChange={setStay}
+      minDate={today}
+      minRangeDays={2}
+      maxRangeDays={14}
+      isDateDisabled={(day) => booked.has(toDateKey(day))}
+    />
+  );
+}
+```
+
+Note `toDateKey`, not `toISOString().slice(0, 10)`. The ISO string is in UTC, so for a user east of Greenwich local midnight becomes the day before, and the wrong day is blocked.
+
+## Add shortcuts such as "Last 7 days"
+
+Reports and filters need presets more than they need a calendar. `getRangePresets()` returns the usual ones, and the matching chip shows as selected even when the user picks the same days by hand.
+
+```tsx live
+import { useState } from 'react';
+import { DatePicker, getRangePresets } from '@elik56a/react-native-pickers';
+import type { DateRange } from '@elik56a/react-native-pickers';
+
+const presets = getRangePresets();
+
+export default function Example() {
+  const [range, setRange] = useState<DateRange>({ start: null, end: null });
+  return (
+    <DatePicker
+      mode="range"
+      value={range}
+      onChange={setRange}
+      presets={presets}
+      maxDate={new Date()}
+    />
+  );
+}
+```
+
+## Put it in a form
+
+On a phone the calendar rarely sits on the page. `DatePickerField` shows the chosen range in a field and opens the calendar in a bottom sheet on iOS and Android, or in a dropdown on the web. Its confirm button stays disabled until both dates are picked, so your form never receives half a range.
+
+```tsx live
+import { useState } from 'react';
+import { DatePickerField } from '@elik56a/react-native-pickers';
+import type { DateRange } from '@elik56a/react-native-pickers';
+
+export default function Example() {
+  const [stay, setStay] = useState<DateRange>({ start: null, end: null });
+  return (
+    <DatePickerField
+      label="Stay"
+      placeholder="Add dates"
+      helperText="Two nights minimum"
+      mode="range"
+      value={stay}
+      onConfirm={setStay}
+      minDate={new Date()}
+      minRangeDays={2}
+    />
+  );
+}
+```
+
+`error` and `required` are there for validation; the [forms guide](/docs/guides/forms) wires the field to React Hook Form and Formik.
+
+## Send the range to your server
+
+The dates are local, so send calendar days rather than timestamps:
+
+```tsx
+const body = {
+  checkIn: stay.start && toDateKey(stay.start), // '2026-12-27'
+  checkOut: stay.end && toDateKey(stay.end),
+};
+```
+
+## Update to 1.1.2 if your start date has a time
+
+While writing this post we found a bug in exactly these rules. When the range you passed in started at a time of day, such as `{ start: new Date(), end: null }` in the afternoon, nights were counted from that hour. With `allowSingleDayRange={false}` or `minRangeDays={1}`, tapping the next day did nothing. Version 1.1.2 counts calendar days, whatever the time.
+
+## Where to go next
+
+- [Date range & multiple dates](/docs/components/date-range-picker): every prop, several ranges at once, and styling
+- [Hotel booking range](/docs/recipes/booking-range): nightly prices under each day and a live total
+- [Coming from `react-native-calendars`](/docs/resources/migration/react-native-calendars) or [`react-native-ui-datepicker`](/docs/resources/migration/ui-datepicker): prop-by-prop migration guides
