@@ -100,6 +100,13 @@ describe('nextRange', () => {
   it('restarts when the range would be too long', () => {
     expect(nextRange(open, day(20), { maxRangeDays: 7 }, none)).toEqual({ start: day(20), end: null });
   });
+  it('counts nights by calendar day when the start has a time', () => {
+    const evening = { start: new Date(2026, 9, 10, 18, 30), end: null };
+    expect(nextRange(evening, day(10), { allowSingleDayRange: false }, none)).toBeNull();
+    expect(nextRange(evening, day(11), { allowSingleDayRange: false }, none)).toEqual({ start: evening.start, end: day(11) });
+    expect(nextRange(evening, day(11), { minRangeDays: 1 }, none)).toEqual({ start: evening.start, end: day(11) });
+    expect(nextRange(evening, day(18), { maxRangeDays: 7 }, none)).toEqual({ start: day(18), end: null });
+  });
   it('restarts when the range would cross a disabled day', () => {
     expect(nextRange(open, day(14), {}, (d) => d.getDate() === 12)).toEqual({ start: day(14), end: null });
   });
