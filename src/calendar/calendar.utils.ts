@@ -67,7 +67,7 @@ export const nextRange = (range: DateRange, day: Date, rules: RangeRules, isDisa
   };
   if (!range.start || range.end || compareDay(day, range.start) < 0) return restart;
 
-  const nights = Math.round((day.getTime() - range.start.getTime()) / DAY_MS);
+  const nights = Math.round(compareDay(day, range.start) / DAY_MS);
   if (nights === 0 && rules.allowSingleDayRange === false) return null;
   if (rules.minRangeDays !== undefined && nights < rules.minRangeDays) return null;
   if (rules.maxRangeDays !== undefined && nights > rules.maxRangeDays) return restart;

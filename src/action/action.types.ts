@@ -23,16 +23,7 @@ export interface ActionSheetAction {
 }
 
 export type ActionSheetSlot =
-  | 'group'
-  | 'header'
-  | 'title'
-  | 'message'
-  | 'action'
-  | 'actionLabel'
-  | 'actionDescription'
-  | 'check'
-  | 'cancel'
-  | 'cancelLabel';
+  'group' | 'header' | 'title' | 'message' | 'action' | 'actionLabel' | 'actionDescription' | 'check' | 'cancel' | 'cancelLabel';
 
 export interface ActionSheetProps extends ThemableProps {
   visible: boolean;

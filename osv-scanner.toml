@@ -16,3 +16,27 @@ reason = "minimatch 3, through Jest's coverage and the docs dev server: the fix 
 [[IgnoredVulns]]
 id = "GHSA-c6wh-w8c3-cv3g"
 reason = "glob 7, through Jest: the fix is glob 14, whose exports Jest's glob 7 callers can't load, and Jest only globs the repo's own test files."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+reason = "domutils 2 and 3, through Docusaurus: the fix is domutils 4, which no longer exports the isTag that css-select 4 and 5 call, and the docs build only parses the site's own pages."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+reason = "domutils 2 and 3, through Docusaurus: the fix is domutils 4, which no longer exports the isTag that css-select 4 and 5 call, and the docs build only parses the site's own pages."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+reason = "domutils 2 and 3, through Docusaurus: the fix is domutils 4, which no longer exports the isTag that css-select 4 and 5 call, and the docs build only parses the site's own pages."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+reason = "domutils 2 and 3, through Docusaurus: the fix is domutils 4, which no longer exports the isTag that css-select 4 and 5 call, and the docs build only parses the site's own pages."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+reason = "domutils 2 and 3, through Docusaurus: the fix is domutils 4, which no longer exports the isTag that css-select 4 and 5 call, and the docs build only parses the site's own pages."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+reason = "domutils 2 and 3, through Docusaurus: the fix is domutils 4, which no longer exports the isTag that css-select 4 and 5 call, and the docs build only parses the site's own pages."
