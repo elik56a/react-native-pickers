@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/elik56a/react-native-pickers/compare/v1.1.1...v1.1.2) (2026-12-27)
+
+
+### 🐛 Bug Fixes
+
+* **calendar:** count a range's nights by calendar day, not by time of day ([#152](https://github.com/elik56a/react-native-pickers/issues/152)) ([b5caf63](https://github.com/elik56a/react-native-pickers/commit/b5caf634f4a406d52feaa6c7aef239e54e72b8a1))
+
 ## [1.1.1](https://github.com/elik56a/react-native-pickers/compare/v1.1.0...v1.1.1) (2026-12-13)
 
 
